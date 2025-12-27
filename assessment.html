@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Assessment - Career Assessment Tool</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="assessment-container">
+        <header class="assessment-header">
+            <h1>📝 Career Assessment Test</h1>
+            <p>Answer honestly to get the most accurate career recommendations</p>
+        </header>
+        
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div id="progressFill" class="progress-fill"></div>
+            </div>
+            <div class="progress-text">
+                <span id="currentQuestion">1</span> of <span id="totalQuestions">15</span>
+            </div>
+        </div>
+        
+        <div class="question-container">
+            <div id="questionCard" class="question-card">
+                <h2 id="questionText" class="question-text"></h2>
+                <div id="optionsContainer" class="options-container"></div>
+            </div>
+        </div>
+        
+        <div class="assessment-controls">
+            <button id="prevBtn" class="btn btn-secondary" style="visibility: hidden;">← Previous</button>
+            <button id="nextBtn" class="btn btn-primary" disabled>Next →</button>
+        </div>
+        
+        <div class="assessment-footer">
+            <a href="student-dashboard.html" class="back-link">← Back to Dashboard</a>
+        </div>
+    </div>
+    
+    <div id="toast" class="toast"></div>
+    
+    <script src="js/data.js"></script>
+    <script src="js/assessment.js"></script>
+</body>
+</html>

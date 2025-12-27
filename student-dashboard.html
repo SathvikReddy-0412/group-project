@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - Career Assessment Tool</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>👨‍🎓 Student</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="student-dashboard.html" class="nav-item active">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-text">Dashboard</span>
+                </a>
+                <a href="assessment.html" class="nav-item">
+                    <span class="nav-icon">📝</span>
+                    <span class="nav-text">Take Assessment</span>
+                </a>
+                <a href="#" class="nav-item" id="viewResultsNav">
+                    <span class="nav-icon">📈</span>
+                    <span class="nav-text">View Results</span>
+                </a>
+                <a href="index.html" class="nav-item nav-logout">
+                    <span class="nav-icon">🚪</span>
+                    <span class="nav-text">Logout</span>
+                </a>
+            </nav>
+        </aside>
+        
+        <main class="main-content">
+            <header class="content-header">
+                <h1>Welcome, <span id="studentName">Student</span>!</h1>
+                <p>Discover your perfect career path through our comprehensive assessment</p>
+            </header>
+            
+            <div class="dashboard-cards">
+                <div class="card card-highlight">
+                    <div class="card-icon">🎯</div>
+                    <h3>Start Assessment</h3>
+                    <p>Take our comprehensive career assessment test to discover your strengths and ideal career paths.</p>
+                    <a href="assessment.html" class="btn btn-primary">Start Now</a>
+                </div>
+                
+                <div class="card">
+                    <div class="card-icon">📊</div>
+                    <h3>View Results</h3>
+                    <p>Check your assessment results and see personalized career recommendations.</p>
+                    <button id="viewResultsBtn" class="btn btn-secondary">View Results</button>
+                </div>
+                
+                <div class="card">
+                    <div class="card-icon">🔍</div>
+                    <h3>Explore Careers</h3>
+                    <p>Browse through different career options and find what suits you best.</p>
+                    <button id="exploreCareersBtn" class="btn btn-secondary">Explore</button>
+                </div>
+            </div>
+            
+            <div class="info-section">
+                <h2>How It Works</h2>
+                <div class="steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <h4>Take Assessment</h4>
+                        <p>Answer questions about your interests, skills, and preferences</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <h4>Get Results</h4>
+                        <p>Receive your personalized score breakdown</p>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <h4>Discover Careers</h4>
+                        <p>Explore recommended career paths tailored to you</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <div id="toast" class="toast"></div>
+    <div id="careerModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>🔍 Explore Careers</h2>
+            <div id="careerList"></div>
+        </div>
+    </div>
+    
+    <script src="js/data.js"></script>
+    <script src="js/student.js"></script>
+</body>
+</html>

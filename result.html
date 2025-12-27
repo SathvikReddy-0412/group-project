@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assessment Results - Career Assessment Tool</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="result-container">
+        <header class="result-header">
+            <h1>🎉 Your Assessment Results</h1>
+            <p>Here's what we discovered about your career preferences</p>
+        </header>
+        
+        <div class="result-content">
+            <section class="score-section">
+                <h2>Score Breakdown</h2>
+                <div id="scoreBreakdown" class="score-grid"></div>
+            </section>
+            
+            <section class="recommendations-section">
+                <h2>🎯 Top Career Recommendations</h2>
+                <p class="section-subtitle">Based on your assessment, these careers match your profile:</p>
+                <div id="recommendationsList" class="recommendations-list"></div>
+            </section>
+            
+            <section class="next-steps-section">
+                <h2>What's Next?</h2>
+                <div class="next-steps">
+                    <div class="step-card">
+                        <span class="step-icon">📚</span>
+                        <h4>Research</h4>
+                        <p>Learn more about your recommended careers</p>
+                    </div>
+                    <div class="step-card">
+                        <span class="step-icon">🎓</span>
+                        <h4>Education</h4>
+                        <p>Explore required qualifications and courses</p>
+                    </div>
+                    <div class="step-card">
+                        <span class="step-icon">💼</span>
+                        <h4>Experience</h4>
+                        <p>Seek internships and practical experience</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+        
+        <div class="result-actions">
+            <a href="assessment.html" class="btn btn-secondary">Retake Assessment</a>
+            <a href="student-dashboard.html" class="btn btn-primary">Back to Dashboard</a>
+        </div>
+    </div>
+    
+    <script src="js/data.js"></script>
+    <script src="js/result.js"></script>
+</body>
+</html>

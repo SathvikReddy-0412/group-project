@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Career Assessment Tool</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>👨‍💼 Admin</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="admin-dashboard.html" class="nav-item active">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-text">Dashboard</span>
+                </a>
+                <a href="#questions" class="nav-item" data-section="questions">
+                    <span class="nav-icon">❓</span>
+                    <span class="nav-text">Manage Questions</span>
+                </a>
+                <a href="#careers" class="nav-item" data-section="careers">
+                    <span class="nav-icon">💼</span>
+                    <span class="nav-text">Manage Careers</span>
+                </a>
+                <a href="index.html" class="nav-item nav-logout">
+                    <span class="nav-icon">🚪</span>
+                    <span class="nav-text">Logout</span>
+                </a>
+            </nav>
+        </aside>
+        
+        <main class="main-content">
+            <header class="content-header">
+                <h1>Admin Dashboard</h1>
+                <p>Manage assessment questions and career recommendations</p>
+            </header>
+            
+            <div id="overviewSection" class="admin-section">
+                <div class="dashboard-cards">
+                    <div class="card stats-card">
+                        <div class="card-icon">❓</div>
+                        <h3>Total Questions</h3>
+                        <p class="stats-number" id="totalQuestions">0</p>
+                    </div>
+                    
+                    <div class="card stats-card">
+                        <div class="card-icon">💼</div>
+                        <h3>Total Careers</h3>
+                        <p class="stats-number" id="totalCareers">0</p>
+                    </div>
+                    
+                    <div class="card stats-card">
+                        <div class="card-icon">👥</div>
+                        <h3>Assessments Taken</h3>
+                        <p class="stats-number" id="totalAssessments">0</p>
+                    </div>
+                </div>
+                
+                <div class="quick-actions">
+                    <h2>Quick Actions</h2>
+                    <div class="action-buttons">
+                        <button class="btn btn-primary" onclick="showSection('questions')">
+                            ➕ Add Question
+                        </button>
+                        <button class="btn btn-primary" onclick="showSection('careers')">
+                            ➕ Add Career
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="questionsSection" class="admin-section" style="display: none;">
+                <div class="section-header">
+                    <h2>Manage Questions</h2>
+                    <button class="btn btn-primary" id="addQuestionBtn">➕ Add New Question</button>
+                </div>
+                
+                <div id="addQuestionForm" class="form-container" style="display: none;">
+                    <h3>Add New Question</h3>
+                    <form id="questionForm">
+                        <div class="form-group">
+                            <label for="questionText">Question Text</label>
+                            <textarea id="questionText" rows="3" required></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="questionCategory">Category</label>
+                            <select id="questionCategory" required>
+                                <option value="technical">Technical</option>
+                                <option value="creative">Creative</option>
+                                <option value="analytical">Analytical</option>
+                                <option value="social">Social</option>
+                                <option value="leadership">Leadership</option>
+                            </select>
+                        </div>
+                        
+                        <div class="options-input">
+                            <label>Options (4 options required)</label>
+                            <input type="text" class="option-input" placeholder="Option 1" required>
+                            <input type="text" class="option-input" placeholder="Option 2" required>
+                            <input type="text" class="option-input" placeholder="Option 3" required>
+                            <input type="text" class="option-input" placeholder="Option 4" required>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Save Question</button>
+                            <button type="button" class="btn btn-secondary" id="cancelQuestionBtn">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+                
+                <div id="questionsList" class="items-list"></div>
+            </div>
+            
+            <div id="careersSection" class="admin-section" style="display: none;">
+                <div class="section-header">
+                    <h2>Manage Career Recommendations</h2>
+                    <button class="btn btn-primary" id="addCareerBtn">➕ Add New Career</button>
+                </div>
+                
+                <div id="addCareerForm" class="form-container" style="display: none;">
+                    <h3>Add New Career</h3>
+                    <form id="careerForm">
+                        <div class="form-group">
+                            <label for="careerTitle">Career Title</label>
+                            <input type="text" id="careerTitle" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="careerDescription">Description</label>
+                            <textarea id="careerDescription" rows="4" required></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="careerCategories">Required Skills/Categories (comma-separated)</label>
+                            <input type="text" id="careerCategories" placeholder="technical, analytical, leadership" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="careerSalary">Average Salary Range</label>
+                            <input type="text" id="careerSalary" placeholder="$60,000 - $100,000" required>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Save Career</button>
+                            <button type="button" class="btn btn-secondary" id="cancelCareerBtn">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+                
+                <div id="careersList" class="items-list"></div>
+            </div>
+        </main>
+    </div>
+    
+    <div id="toast" class="toast"></div>
+    
+    <script src="js/data.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>
